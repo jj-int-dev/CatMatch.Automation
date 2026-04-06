@@ -1,0 +1,40 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# pip wheel metadata
+pip-wheel-metadata/
+
+# Virtual environments
+.venv
+
+# Environment variables
+.env
+
+# Pytest and coverage
+.pytest_cache/
+coverage
+.coverage
+htmlcov/
+
+# Playwright and test reports
+playwright-report/
+.playwright/
+reports/
+test-results/
+
+# Editor / OS files
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Static analysis caches
+.mypy_cache/
+.python-version

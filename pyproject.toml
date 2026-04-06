@@ -1,0 +1,15 @@
+[project]
+name = "automation"
+version = "0.1.0"
+description = "Automation test suite for the CatMatch web app"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "dotenv>=0.9.9",
+    "pytest-playwright>=0.7.2",
+]
+[tool.pytest.ini_options]
+# Adds the current directory to PYTHONPATH automatically
+pythonpath = ["."] 
+# Forces pytest to use the modern importlib-based import mode
+addopts = ["--import-mode=importlib"] 
