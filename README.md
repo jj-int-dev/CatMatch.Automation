@@ -73,4 +73,16 @@ uv run pytest tests/auth/test_login_logout.py::test_adopter_can_login_and_logout
 
 - `tests/conftest.py` — pytest fixtures and central Playwright config
 - `pages/` — page objects used by tests
-- `tests/auth/test_login_logout.py` — example end-to-end tests
+  - `pages/landing_page.py` — page object for the landing page with theme and language controls
+  - `pages/login_page.py` — page object for login functionality
+  - `pages/register_page.py` — page object for registration
+  - `pages/user_profile_page.py` — page object for user profile
+  - `pages/privacy_policy_page.py` — page object for privacy policy page
+  - `pages/safety_tips_page.py` — page object for safety tips page
+- `tests/auth/test_login_logout.py` — end-to-end tests for login and logout functionality
+- `tests/auth/test_toggle_registration_login.py` — tests toggling between login and registration pages
+- `tests/language/test_toggle_language.py` — tests language switching between English and Spanish
+- `tests/not-found/test_not_found_page.py` — tests 404 not found page
+- `tests/privacy-policy/test_privacy_policy.py` — tests privacy policy page content
+- `tests/safety-tips/test_safety_tips.py` — tests safety tips page content
+- `tests/theme/test_toggle_theme.py` — tests theme switching between light and dark modes

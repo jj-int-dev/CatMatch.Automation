@@ -20,14 +20,14 @@ def test_adopter_can_login_and_logout(page: Page) -> None:
 
     # Step 3: Verify redirect to profile
     profile_page.wait_for_profile_page()
-    assert "/user-profile" in page.url
+    assert page.url == f"{settings.base_url}/user-profile"
 
     # Step 4: Sign out
     profile_page.click_sign_out()
 
     # Step 5: Verify redirect back to login
     profile_page.wait_for_login_page()
-    assert "/login" in page.url
+    assert page.url == f"{settings.base_url}/login"
 
 
 def test_rehomer_can_login_and_logout(page: Page) -> None:
@@ -45,11 +45,11 @@ def test_rehomer_can_login_and_logout(page: Page) -> None:
 
     # Step 3: Verify redirect to profile
     profile_page.wait_for_profile_page()
-    assert "/user-profile" in page.url
+    assert page.url == f"{settings.base_url}/user-profile"
 
     # Step 4: Sign out
     profile_page.click_sign_out()
 
     # Step 5: Verify redirect back to login
     profile_page.wait_for_login_page()
-    assert "/login" in page.url
+    assert page.url == f"{settings.base_url}/login"
