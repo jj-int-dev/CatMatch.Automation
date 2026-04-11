@@ -38,5 +38,9 @@ settings: Settings = Settings(
             email=_get_env_var("TEST_REHOMER_EMAIL"),
             password=_get_env_var("TEST_REHOMER_PASSWORD"),
         ),
+        "type-switch": TestUser(
+            email=_get_env_var("TEST_TYPE_SWITCH_USER_EMAIL"),
+            password=_get_env_var("TEST_TYPE_SWITCH_USER_PASSWORD"),
+        ),
     },
 )

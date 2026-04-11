@@ -7,7 +7,7 @@ def test_not_found_page(page: Page) -> None:
     page.goto(f"{settings.base_url}/non-existent-page")
 
     # Step 2: Verify the 404 message is displayed
-    assert page.url == f"{settings.base_url}/non-existent-page"
+    expect(page).to_have_url(f"{settings.base_url}/non-existent-page")
     expect(page.locator("div.badge:has-text('404')")).to_be_visible()
     expect(
         page.locator(

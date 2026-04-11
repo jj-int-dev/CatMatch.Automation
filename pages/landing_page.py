@@ -12,6 +12,9 @@ class LandingPage:
     def open_theme_menu(self) -> None:
         self.page.click("button:has-text('Theme'), button:has-text('Modo')")
 
+    def get_current_theme(self) -> str:
+        return self.page.evaluate("localStorage.getItem('catmatch-theme')")
+
     def choose_dark_theme(self) -> None:
         self.page.click("button:has-text('Dark'), button:has-text('Oscuro')")
 
@@ -20,6 +23,9 @@ class LandingPage:
 
     def open_language_menu(self) -> None:
         self.page.click("button:has-text('Language'), button:has-text('Idioma')")
+
+    def get_current_language(self) -> str:
+        return self.page.evaluate("localStorage.getItem('i18nextLng')")
 
     def choose_english(self) -> None:
         self.page.click("button:has-text('English')")

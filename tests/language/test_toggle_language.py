@@ -13,22 +13,15 @@ def test_toggle_language(page: Page) -> None:
     expect(landing_page.page.locator("button:has-text('English')")).to_be_visible()
     expect(landing_page.page.locator("button:has-text('Español')")).to_be_visible()
 
-    assert landing_page.page.evaluate("localStorage.getItem('i18nextLng') !== null")
-    current_language = landing_page.page.evaluate("localStorage.getItem('i18nextLng')")
+    current_language = landing_page.get_current_language()
 
     if current_language == "en-US":
         # If current is English, toggle to Spanish and confirm localStorage updated
         landing_page.choose_spanish()
-        new_language = landing_page.page.evaluate("localStorage.getItem('i18nextLng')")
-        assert new_language == "es", (
-            f"Expected language to be 'es', but got '{new_language}'"
-        )
+        expect(landing_page.get_current_language()).to_equal("es")
     elif current_language == "es":
         # If current is Spanish, toggle to English and confirm localStorage updated
         landing_page.choose_english()
-        new_language = landing_page.page.evaluate("localStorage.getItem('i18nextLng')")
-        assert new_language == "en-US", (
-            f"Expected language to be 'en-US', but got '{new_language}'"
-        )
+        expect(landing_page.get_current_language()).to_equal("en-US")
     else:
         raise ValueError(f"Unexpected language value: {current_language}")

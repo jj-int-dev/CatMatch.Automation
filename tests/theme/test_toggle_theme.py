@@ -20,22 +20,15 @@ def test_toggle_theme(page: Page) -> None:
     ).to_be_visible()
 
     # Ensure a theme value is stored in localStorage and read the current value
-    assert landing_page.page.evaluate("localStorage.getItem('catmatch-theme') !== null")
-    current_theme = landing_page.page.evaluate("localStorage.getItem('catmatch-theme')")
+    current_theme = landing_page.get_current_theme()
 
     if current_theme == "light":
         # If current is light, toggle to dark and confirm localStorage updated
         landing_page.choose_dark_theme()
-        new_theme = landing_page.page.evaluate("localStorage.getItem('catmatch-theme')")
-        assert new_theme == "dark", (
-            f"Expected theme to be 'dark', but got '{new_theme}'"
-        )
+        expect(landing_page.get_current_theme()).to_equal("dark")
     elif current_theme == "dark":
         # If current is dark, toggle to light and confirm localStorage updated
         landing_page.choose_light_theme()
-        new_theme = landing_page.page.evaluate("localStorage.getItem('catmatch-theme')")
-        assert new_theme == "light", (
-            f"Expected theme to be 'light', but got '{new_theme}'"
-        )
+        expect(landing_page.get_current_theme()).to_equal("light")
     else:
         raise ValueError(f"Unexpected theme value: {current_theme}")
