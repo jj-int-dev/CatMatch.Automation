@@ -1,5 +1,4 @@
 from playwright.sync_api import Page
-from utils.config import settings
 
 
 class UserProfilePage:
