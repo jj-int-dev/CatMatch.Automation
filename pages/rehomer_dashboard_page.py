@@ -1,10 +1,11 @@
 from playwright.sync_api import Page
 from utils.config import settings
+from pages.authenticated_page import AuthenticatedPage
 
 
-class RehomerDashboardPage:
+class RehomerDashboardPage(AuthenticatedPage):
     def __init__(self, page: Page) -> None:
-        self.page: Page = page
+        super().__init__(page)
 
     def goto(self) -> None:
         self.page.goto(f"{settings.base_url}/rehomer/dashboard")
@@ -44,6 +45,18 @@ class RehomerDashboardPage:
         self.page.click(
             "button:has-text('Create Listing'), button:has-text('Publicar')"
         )
-        self.page.wait_for_url(f"{settings.base_url}/rehomer/dashboard", timeout=60_000)
+        self.page.wait_for_url(
+            f"{settings.base_url}/rehomer/animal/edit/*", timeout=60_000
+        )
 
-    # TODO: Add method to delete listing by cat name or id to clean up after tests
+    def open_delete_listing_modal(self, cat_name: str) -> None:
+        self.page.click(
+            f"tr:has-text('{cat_name}') button[aria-label='Delete'], tr:has-text('{cat_name}') button[aria-label='Eliminar']"
+        )
+
+    def confirm_delete_listing(self) -> None:
+        delete_listing_modal = self.page.locator("dialog.modal")
+        delete_listing_modal.locator(
+            "button:has-text('Yes, Delete Listing'), button:has-text('Sí, eliminar gato')"
+        ).click()
+        delete_listing_modal.wait_for(state="detached")

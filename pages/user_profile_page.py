@@ -1,9 +1,10 @@
 from playwright.sync_api import Page
+from pages.authenticated_page import AuthenticatedPage
 
 
-class UserProfilePage:
+class UserProfilePage(AuthenticatedPage):
     def __init__(self, page: Page) -> None:
-        self.page: Page = page
+        super().__init__(page)
 
     def open_profile_picture_modal(self) -> None:
         self.page.get_by_alt_text("Profile").click()
@@ -13,9 +14,6 @@ class UserProfilePage:
             self.page.click("button:has-text('Upload'), button:has-text('Subir')")
         file_chooser = file_chooser_info.value
         file_chooser.set_files(file_path)
-
-    def click_sign_out(self) -> None:
-        self.page.click("button:has-text('Sign Out'), button:has-text('Cerrar Sesión')")
 
     def get_current_user_type(self) -> str:
         change_type_button = self.page.locator(
